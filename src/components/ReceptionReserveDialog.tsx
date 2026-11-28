@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { CalendarIcon, Clock } from "lucide-react";
 import { toast } from "sonner";
+import { toastMissingField } from "@/lib/field-toast";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -112,16 +113,16 @@ export function ReceptionReserveDialog({ open, onOpenChange, onBooked }: Props) 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!doctorId) return toast.error("Select a doctor.");
-    if (!date) return toast.error("Select a date.");
+    if (!doctorId) return toastMissingField("Select a doctor.");
+    if (!date) return toastMissingField("Select a date.");
     if (isFriday) return toast.error("Fridays are closed.");
-    if (!time) return toast.error("Pick an available time.");
-    if (!firstName.trim()) return toast.error("Enter a first name.");
-    if (!lastName.trim()) return toast.error("Enter a last name.");
-    if (!age.trim()) return toast.error("Enter an age.");
+    if (!time) return toastMissingField("Pick an available time.");
+    if (!firstName.trim()) return toastMissingField("Enter a first name.");
+    if (!lastName.trim()) return toastMissingField("Enter a last name.");
+    if (!age.trim()) return toastMissingField("Enter an age.");
     const ageNum = Number(age);
     if (!Number.isInteger(ageNum) || ageNum < 0 || ageNum > 100) {
-      return toast.error("Please enter a valid age");
+      return toastMissingField("Please enter a valid age");
     }
 
     setSubmitting(true);

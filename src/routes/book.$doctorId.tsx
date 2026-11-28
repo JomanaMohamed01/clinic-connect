@@ -12,6 +12,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 import { formatSlotLabel } from "@/lib/format-time";
 import { toast } from "sonner";
+import { toastMissingField } from "@/lib/field-toast";
 import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -88,16 +89,16 @@ function BookPage() {
     e.preventDefault();
     const session = getSession();
     if (!doctor) return;
-    if (!date || !dateStr) return toast.error("Please pick a date");
-    if (!time) return toast.error("Please pick a time");
-    if (!firstName.trim()) return toast.error("Please enter your first name");
-    if (!lastName.trim()) return toast.error("Please enter your last name");
-    if (!age.trim()) return toast.error("Please enter your age");
+    if (!date || !dateStr) return toastMissingField("Please pick a date");
+    if (!time) return toastMissingField("Please pick a time");
+    if (!firstName.trim()) return toastMissingField("Please enter your first name");
+    if (!lastName.trim()) return toastMissingField("Please enter your last name");
+    if (!age.trim()) return toastMissingField("Please enter your age");
     const ageNum = Number(age);
     if (!Number.isInteger(ageNum) || ageNum < 0 || ageNum > 100) {
-      return toast.error("Please enter a valid age");
+      return toastMissingField("Please enter a valid age");
     }
-    if (!gender) return toast.error("Please choose your gender");
+    if (!gender) return toastMissingField("Please choose your gender");
     if (!session) return navigate({ to: "/auth" });
     if (isFriday(date)) return toast.error("Fridays are closed — please pick another day.");
     if (isSlotTaken(doctorId, dateStr, time)) {
