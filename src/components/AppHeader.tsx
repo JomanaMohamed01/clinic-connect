@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Menu, Stethoscope, X } from "lucide-react";
+import { Loader2, Menu, Stethoscope, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -49,9 +49,8 @@ export function AppHeader() {
       toast.success("Your account has been deleted.");
       navigate({ to: "/auth" });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not delete your account.");
-    } finally {
       setDeleting(false);
+      toast.error(err instanceof Error ? err.message : "Could not delete your account.");
     }
   };
 
@@ -285,22 +284,32 @@ export function AppHeader() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="rounded-full" disabled={deleting}>
-              Keep my account
-            </AlertDialogCancel>
+            <AlertDialogCancel className="rounded-full">Keep my account</AlertDialogCancel>
             <AlertDialogAction
               onClick={(event) => {
                 event.preventDefault();
                 void confirmDeleteAccount();
               }}
-              disabled={deleting}
               className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {deleting ? "Deleting…" : "Delete account"}
+              Delete account
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      {deleting && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-warm-gradient"
+              role="status"
+              aria-live="polite"
+            >
+              <Loader2 className="h-10 w-10 animate-spin text-primary" aria-hidden="true" />
+              <p className="text-base text-foreground">Deleting account...</p>
+            </div>,
+            document.body,
+          )
+        : null}
     </header>
   );
 }
