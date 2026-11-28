@@ -1,6 +1,6 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Eye, EyeOff, Heart, Stethoscope } from "lucide-react";
+import { Eye, EyeOff, Heart, Loader2, Stethoscope } from "lucide-react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -125,6 +125,7 @@ function AuthPage() {
   const [name, setName] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [submitting, setSubmitting] = useState(false);
   // Block browser autofill until the user focuses a field.
   const [autofillReady, setAutofillReady] = useState(false);
 
@@ -166,6 +167,7 @@ function AuthPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
 
     const nextErrors: FieldErrors = {};
     if (mode === "signup" && !name.trim()) nextErrors.name = true;
@@ -186,6 +188,7 @@ function AuthPage() {
     }
 
     setFieldErrors({});
+    setSubmitting(true);
 
     try {
       const trimmedEmail = email.trim();
@@ -220,6 +223,7 @@ function AuthPage() {
         toast.success(firstName ? `Welcome back, ${firstName}!` : "Welcome back!");
       }
     } catch (err) {
+      setSubmitting(false);
       toast.error(err instanceof Error ? err.message : "Something went wrong");
     }
   };
@@ -376,6 +380,7 @@ function AuthPage() {
 
               <Button
                 type="submit"
+                disabled={submitting}
                 className="h-12 w-full rounded-full bg-peach-gradient text-base shadow-soft hover:opacity-95"
               >
                 {mode === "signin" ? "Sign in" : "Create account"}
@@ -385,6 +390,16 @@ function AuthPage() {
         </div>
       </div>
       <SiteFooter />
+      {submitting && (
+        <div
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-warm-gradient"
+          role="status"
+          aria-live="polite"
+        >
+          <Loader2 className="h-10 w-10 animate-spin text-primary" aria-hidden="true" />
+          <p className="text-base text-foreground">Loading...</p>
+        </div>
+      )}
     </div>
   );
 }
