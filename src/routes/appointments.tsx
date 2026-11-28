@@ -185,7 +185,7 @@ function AppointmentsPage() {
                     className="h-9 shrink-0 self-end rounded-full px-3 text-destructive hover:bg-destructive/10 hover:text-destructive sm:self-start"
                   >
                     <Trash2 className="mr-1.5 h-4 w-4" />
-                    Cancel
+                    Cancel appointment
                   </Button>
                 </div>
               </li>
