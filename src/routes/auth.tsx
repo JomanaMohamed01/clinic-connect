@@ -397,7 +397,9 @@ function AuthPage() {
           aria-live="polite"
         >
           <Loader2 className="h-10 w-10 animate-spin text-primary" aria-hidden="true" />
-          <p className="text-base text-foreground">Loading...</p>
+          <p className="text-base text-foreground">
+            {mode === "signin" ? "Signing in..." : "Signing up..."}
+          </p>
         </div>
       )}
     </div>
