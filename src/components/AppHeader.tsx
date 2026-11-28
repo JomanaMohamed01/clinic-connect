@@ -153,7 +153,7 @@ export function AppHeader() {
 
         <button
           type="button"
-          className="ml-auto flex h-10 w-10 items-center justify-center rounded-xl min-[696px]:hidden"
+          className="ml-auto flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl min-[696px]:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
