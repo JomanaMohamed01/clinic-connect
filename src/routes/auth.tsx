@@ -118,6 +118,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [animatePanel, setAnimatePanel] = useState(false);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -159,6 +160,7 @@ function AuthPage() {
   const handleModeChange = (value: string) => {
     const next = value as "signin" | "signup";
     if (next === mode) return;
+    setAnimatePanel(true);
     setMode(next);
     setFieldErrors({});
   };
@@ -236,7 +238,10 @@ function AuthPage() {
 
       <div
         key={mode}
-        className="relative mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-12 motion-safe:animate-auth-fade"
+        className={cn(
+          "relative mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-12",
+          animatePanel && "motion-safe:animate-auth-fade",
+        )}
       >
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-peach-gradient shadow-soft">

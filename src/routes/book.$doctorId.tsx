@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
 import { formatSlotLabel } from "@/lib/format-time";
 import { toast } from "sonner";
 import { toastMissingField } from "@/lib/field-toast";
-import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   addAppointment,
@@ -136,15 +135,12 @@ function BookPage() {
 
   if (!doctor) {
     return (
-      <div className="flex min-h-screen flex-col bg-background">
-        <AppHeader />
-      </div>
+      <div className="flex flex-1 flex-col bg-background" />
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <AppHeader />
+    <div className="flex flex-1 flex-col bg-background">
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-8">
         <Link
           to="/doctors/$specialty"

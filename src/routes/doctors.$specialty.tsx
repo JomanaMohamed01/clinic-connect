@@ -1,7 +1,6 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ensureAuthReady, getSession, loadDoctors, type Doctor } from "@/lib/clinic-storage";
 import { isReceptionStaff } from "@/lib/reception-api";
@@ -58,8 +57,7 @@ function SpecialtyDoctorsPage() {
   }, [specialty.name]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <AppHeader />
+    <div className="flex flex-1 flex-col bg-background">
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10">
         <Link
           to="/doctors"

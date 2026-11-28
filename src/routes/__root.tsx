@@ -15,6 +15,7 @@ import { Loader2 } from "lucide-react";
 import appCss from "../styles.css?url";
 import { ensureAuthReady } from "@/lib/clinic-storage";
 import { endSigningOut, signingOutActive, subscribeSigningOut } from "@/lib/signing-out";
+import { AppHeader } from "@/components/AppHeader";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -130,6 +131,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({
+    select: (state) => state.resolvedLocation?.pathname ?? state.location.pathname,
+  });
 
   useEffect(() => {
     void ensureAuthReady();
@@ -137,8 +141,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="flex min-h-screen flex-col bg-background">
+        {pathname !== "/" && pathname !== "/auth" && pathname !== "/reception" ? <AppHeader /> : null}
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <div key={pathname} className="flex flex-1 flex-col motion-safe:animate-auth-fade">
+          <Outlet />
+        </div>
+      </div>
       <SigningOutOverlay />
       <PageLoadingOverlay />
       <Toaster position="top-center" richColors />

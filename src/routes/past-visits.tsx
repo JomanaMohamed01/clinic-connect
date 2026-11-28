@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { format, parseISO } from "date-fns";
 import { Clock, History, User } from "lucide-react";
 import { toast } from "sonner";
-import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   type Appointment,
@@ -51,8 +50,7 @@ function PastVisitsPage() {
     .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <AppHeader />
+    <div className="flex flex-1 flex-col bg-background">
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-5 sm:py-10">
         <div className="mb-6 sm:mb-8">
           <h1 className="font-display text-3xl sm:text-4xl">Past appointments</h1>

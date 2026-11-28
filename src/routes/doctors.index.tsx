@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SPECIALTIES, SPECIALTY_GROUPS } from "@/lib/specialties";
 
@@ -16,8 +15,7 @@ export const Route = createFileRoute("/doctors/")({
 
 function SpecializationsPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <AppHeader />
+    <div className="flex flex-1 flex-col bg-background">
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10">
         <div className="mb-8">
           <h1 className="font-display text-4xl">Choose a specialization</h1>

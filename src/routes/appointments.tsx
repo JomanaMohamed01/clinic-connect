@@ -14,7 +14,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
-import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   type Appointment,
@@ -82,8 +81,7 @@ function AppointmentsPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <AppHeader />
+    <div className="flex flex-1 flex-col bg-background">
       {cancelling && (
         <div
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-background"
