@@ -20,7 +20,6 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react";
-import { DOCTORS, type Doctor } from "@/lib/clinic-storage";
 
 export type Specialty = {
   name: string;
@@ -74,8 +73,4 @@ export function getSpecialty(slug: string): Specialty | undefined {
 
 export function specialtySlug(name: string): string | undefined {
   return SPECIALTIES.find((item) => item.name === name)?.slug;
-}
-
-export function doctorsInSpecialty(name: string): Doctor[] {
-  return DOCTORS.filter((doctor) => doctor.specialty === name);
 }

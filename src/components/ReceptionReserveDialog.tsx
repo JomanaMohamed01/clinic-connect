@@ -20,12 +20,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { formatSlotLabel } from "@/lib/format-time";
 import {
-  DOCTORS,
   buildSlotStartIso,
   getFreeSlotsForDay,
   loadBookedIsosForDay,
   receptionCreateBooking,
 } from "@/lib/reception-api";
+import { loadDoctors, type Doctor } from "@/lib/clinic-storage";
 
 type Props = {
   open: boolean;
@@ -34,6 +34,7 @@ type Props = {
 };
 
 export function ReceptionReserveDialog({ open, onOpenChange, onBooked }: Props) {
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [doctorId, setDoctorId] = useState("");
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [dateOpen, setDateOpen] = useState(false);
@@ -51,6 +52,21 @@ export function ReceptionReserveDialog({ open, onOpenChange, onBooked }: Props) 
     if (!doctorId || !date) return [];
     return getFreeSlotsForDay(doctorId, date, bookedIsos);
   }, [doctorId, date, bookedIsos]);
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    loadDoctors()
+      .then((rows) => {
+        if (!cancelled) setDoctors(rows);
+      })
+      .catch((err) => {
+        if (!cancelled) toast.error(err instanceof Error ? err.message : "Could not load doctors");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) {
@@ -150,7 +166,7 @@ export function ReceptionReserveDialog({ open, onOpenChange, onBooked }: Props) 
               <span className="text-red-600" aria-hidden="true"> *</span>
             </Label>
             <div className="grid grid-cols-2 gap-2">
-              {DOCTORS.map((d) => (
+              {doctors.map((d) => (
                 <button
                   key={d.id}
                   type="button"

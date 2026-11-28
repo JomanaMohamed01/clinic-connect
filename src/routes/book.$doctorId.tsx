@@ -21,6 +21,7 @@ import {
   getDoctor,
   getSession,
   isSlotTaken,
+  loadDoctors,
   refreshDoctorBookings,
 } from "@/lib/clinic-storage";
 import { isReceptionStaff } from "@/lib/reception-api";
@@ -34,15 +35,15 @@ export const Route = createFileRoute("/book/$doctorId")({
     ],
   }),
   beforeLoad: async ({ params }) => {
-    if (typeof window !== "undefined") {
-      await ensureAuthReady();
-      if (!getSession()) {
-        throw redirect({ to: "/auth" });
-      }
-      if (await isReceptionStaff()) {
-        throw redirect({ to: "/reception" });
-      }
+    if (typeof window === "undefined") return;
+    await ensureAuthReady();
+    if (!getSession()) {
+      throw redirect({ to: "/auth" });
     }
+    if (await isReceptionStaff()) {
+      throw redirect({ to: "/reception" });
+    }
+    await loadDoctors();
     if (!getDoctor(params.doctorId)) {
       throw redirect({ to: "/doctors" });
     }
@@ -54,7 +55,7 @@ function BookPage() {
   const { doctorId } = Route.useParams();
   const navigate = useNavigate();
   const router = useRouter();
-  const doctor = getDoctor(doctorId)!;
+  const doctor = getDoctor(doctorId);
 
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [dateOpen, setDateOpen] = useState(false);
@@ -86,6 +87,7 @@ function BookPage() {
   const handleConfirm = async (e: React.FormEvent) => {
     e.preventDefault();
     const session = getSession();
+    if (!doctor) return;
     if (!date || !dateStr) return toast.error("Please pick a date");
     if (!time) return toast.error("Please pick a time");
     if (!firstName.trim()) return toast.error("Please enter your first name");
@@ -130,6 +132,14 @@ function BookPage() {
       setSubmitting(false);
     }
   };
+
+  if (!doctor) {
+    return (
+      <div className="flex min-h-screen flex-col bg-background">
+        <AppHeader />
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-background">

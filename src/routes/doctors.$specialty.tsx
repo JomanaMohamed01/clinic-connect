@@ -1,10 +1,11 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ensureAuthReady, getSession } from "@/lib/clinic-storage";
+import { ensureAuthReady, getSession, loadDoctors, type Doctor } from "@/lib/clinic-storage";
 import { isReceptionStaff } from "@/lib/reception-api";
-import { doctorsInSpecialty, getSpecialty } from "@/lib/specialties";
+import { getSpecialty } from "@/lib/specialties";
 
 export const Route = createFileRoute("/doctors/$specialty")({
   head: () => ({
@@ -33,8 +34,28 @@ export const Route = createFileRoute("/doctors/$specialty")({
 function SpecialtyDoctorsPage() {
   const { specialty: slug } = Route.useParams();
   const specialty = getSpecialty(slug)!;
-  const doctors = doctorsInSpecialty(specialty.name);
+  const [doctors, setDoctors] = useState<Doctor[] | null>(null);
+  const [loadError, setLoadError] = useState("");
   const Icon = specialty.icon;
+
+  useEffect(() => {
+    let cancelled = false;
+    setDoctors(null);
+    setLoadError("");
+    loadDoctors()
+      .then((all) => {
+        if (cancelled) return;
+        setDoctors(all.filter((doctor) => doctor.specialty === specialty.name));
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setLoadError(err instanceof Error ? err.message : "Could not load doctors");
+        setDoctors([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [specialty.name]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -60,7 +81,11 @@ function SpecialtyDoctorsPage() {
           </div>
         </div>
 
-        {doctors.length === 0 ? (
+        {doctors === null ? (
+          <p className="text-sm text-muted-foreground">Loading doctors...</p>
+        ) : loadError ? (
+          <p className="text-sm text-destructive">{loadError}</p>
+        ) : doctors.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-border/70 bg-card/50 p-10 text-center">
             <h2 className="font-display text-xl">No doctors in this specialization yet</h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -84,7 +109,7 @@ function SpecialtyDoctorsPage() {
                 <div className="min-w-0 flex-1">
                   <h2 className="font-display text-lg leading-tight">{doctor.name}</h2>
                   <p className="text-sm font-medium text-primary">{doctor.specialty}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{doctor.bio}</p>
+                  {doctor.bio && <p className="mt-1 text-sm text-muted-foreground">{doctor.bio}</p>}
                 </div>
                 <ChevronRight className="mt-1 h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
               </Link>

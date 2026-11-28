@@ -128,8 +128,60 @@ async function initClinicAuth(): Promise<void> {
   });
 }
 
+const DOCTOR_BIOS: Record<string, string> = {
+  "11111111-1111-1111-1111-111111111111": "Family care and everyday health checkups.",
+  "22222222-2222-2222-2222-222222222222": "Skin, hair, and cosmetic consultations.",
+  "33333333-3333-3333-3333-333333333333": "Gentle care for infants, kids, and teens.",
+  "44444444-4444-4444-4444-444444444444": "Heart health screenings and follow-ups.",
+};
+
+const DOCTOR_COLORS = ["bg-peach", "bg-sage", "bg-accent", "bg-primary"];
+
+type SpecialtyLink = { name: string; slug: string };
+
+let doctorCache: Doctor[] | null = null;
+
+function specialtyLink(value: SpecialtyLink | SpecialtyLink[] | null): SpecialtyLink | null {
+  if (!value) return null;
+  return Array.isArray(value) ? (value[0] ?? null) : value;
+}
+
+export async function loadDoctors(): Promise<Doctor[]> {
+  if (doctorCache) return doctorCache;
+
+  const { data, error } = await supabase
+    .from("doctors")
+    .select("id, name, specializations(name, slug)")
+    .order("name");
+
+  if (error) throw new Error(error.message);
+
+  const rows = (data ?? []) as Array<{
+    id: string;
+    name: string;
+    specializations: SpecialtyLink | SpecialtyLink[] | null;
+  }>;
+
+  doctorCache = rows.flatMap((row, index) => {
+    const specialty = specialtyLink(row.specializations);
+    if (!specialty?.name) return [];
+    return [
+      {
+        id: row.id,
+        name: row.name,
+        specialty: specialty.name,
+        bio: DOCTOR_BIOS[row.id] ?? "",
+        color: DOCTOR_COLORS[index % DOCTOR_COLORS.length],
+        initials: "",
+      },
+    ];
+  });
+
+  return doctorCache;
+}
+
 export function getDoctor(id: string) {
-  return DOCTORS.find((d) => d.id === id);
+  return doctorCache?.find((doctor) => doctor.id === id) ?? DOCTORS.find((doctor) => doctor.id === id);
 }
 
 export function generateTimeSlots(doctorId: string): string[] {
@@ -296,6 +348,11 @@ export async function getAppointments(_userEmail?: string): Promise<Appointment[
     .order("slot_start", { ascending: true });
 
   if (error) throw new Error(error.message);
+  try {
+    await loadDoctors();
+  } catch {
+    // Appointment cards still render if the doctor list cannot be loaded.
+  }
   return ((data as BookingRow[]) ?? []).map(rowToAppointment);
 }
 
