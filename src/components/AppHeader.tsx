@@ -255,7 +255,7 @@ export function AppHeader() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel
-              className="rounded-full hover:bg-background hover:text-foreground"
+              className="h-12 w-40 rounded-full text-base hover:bg-background hover:text-foreground"
               disabled={signingOut}
             >
               No
@@ -266,7 +266,7 @@ export function AppHeader() {
                 void confirmSignOutNow();
               }}
               disabled={signingOut}
-              className="rounded-full bg-peach-gradient text-primary-foreground shadow-soft hover:opacity-95"
+              className="h-12 w-40 rounded-full bg-peach-gradient text-base text-primary-foreground shadow-soft hover:opacity-95"
             >
               {signingOut ? "Signing out…" : "Yes"}
             </AlertDialogAction>
