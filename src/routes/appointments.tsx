@@ -91,7 +91,7 @@ function AppointmentsPage() {
           aria-live="polite"
         >
           <Loader2 className="h-10 w-10 animate-spin text-primary" />
-          <p className="text-sm text-muted-foreground">Deleting appointment...</p>
+          <p className="text-sm text-muted-foreground">Cancelling appointment...</p>
         </div>
       )}
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-5 sm:py-10">
