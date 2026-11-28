@@ -185,7 +185,7 @@ export function AppHeader() {
               <div className="mb-7 flex justify-end">
                 <button
                   type="button"
-                  className="flex h-10 w-10 items-center justify-center"
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close menu"
                 >
@@ -194,7 +194,7 @@ export function AppHeader() {
               </div>
               <button
                 type="button"
-                className="w-full border-b border-[rgba(255,248,244,0.22)] py-5 text-left font-sans text-[22px] font-semibold text-[#FFF8F4]"
+                className="w-full cursor-pointer border-b border-[rgba(255,248,244,0.22)] py-5 text-left font-sans text-[22px] font-semibold text-[#FFF8F4]"
                 onClick={() => {
                   setMenuOpen(false);
                   navigate({ to: "/doctors" });
@@ -204,7 +204,7 @@ export function AppHeader() {
               </button>
               <button
                 type="button"
-                className="w-full border-b border-[rgba(255,248,244,0.22)] py-5 text-left font-sans text-[22px] font-semibold text-[#FFF8F4]"
+                className="w-full cursor-pointer border-b border-[rgba(255,248,244,0.22)] py-5 text-left font-sans text-[22px] font-semibold text-[#FFF8F4]"
                 onClick={() => {
                   setMenuOpen(false);
                   navigate({ to: "/appointments" });
@@ -214,7 +214,7 @@ export function AppHeader() {
               </button>
               <button
                 type="button"
-                className="w-full border-b border-[rgba(255,248,244,0.22)] py-5 text-left font-sans text-[22px] font-semibold text-[#FFF8F4]"
+                className="w-full cursor-pointer border-b border-[rgba(255,248,244,0.22)] py-5 text-left font-sans text-[22px] font-semibold text-[#FFF8F4]"
                 onClick={() => {
                   setMenuOpen(false);
                   navigate({ to: "/past-visits" });
