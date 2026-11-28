@@ -204,10 +204,10 @@ function AppointmentsPage() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="rounded-full">Keep it</AlertDialogCancel>
+            <AlertDialogCancel className="rounded-full sm:w-36">Keep it</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmCancel}
-              className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90 sm:w-36"
             >
               Yes, cancel
             </AlertDialogAction>
