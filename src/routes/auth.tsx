@@ -118,7 +118,6 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
-  const [fadeForm, setFadeForm] = useState(false);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -160,7 +159,6 @@ function AuthPage() {
   const handleModeChange = (value: string) => {
     const next = value as "signin" | "signup";
     if (next === mode) return;
-    setFadeForm(true);
     setMode(next);
     setFieldErrors({});
   };
@@ -236,7 +234,10 @@ function AuthPage() {
       <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/25 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-secondary/40 blur-3xl" />
 
-      <div className="relative mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-12">
+      <div
+        key={mode}
+        className="relative mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-12 motion-safe:animate-auth-fade"
+      >
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-peach-gradient shadow-soft">
             <Stethoscope className="h-8 w-8 text-primary-foreground" />
@@ -258,7 +259,7 @@ function AuthPage() {
             <form
               key={mode}
               onSubmit={handleSubmit}
-              className={cn("mt-6 space-y-4", fadeForm && "motion-safe:animate-auth-fade")}
+              className="mt-6 space-y-4"
               autoComplete="off"
               noValidate
             >

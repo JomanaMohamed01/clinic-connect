@@ -37,7 +37,7 @@
   --color-sage-foreground: var(--sage-foreground);
   --shadow-soft: var(--shadow-soft);
   --shadow-card: var(--shadow-card);
-  --animate-auth-fade: auth-fade 280ms ease-out;
+  --animate-auth-fade: auth-fade 560ms ease-out;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
 }
@@ -84,9 +84,11 @@
 @keyframes auth-fade {
   from {
     opacity: 0;
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
