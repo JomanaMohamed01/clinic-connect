@@ -157,7 +157,7 @@ function AppointmentsPage() {
                         <span className="inline-flex items-center gap-1.5">
                           <Clock className="h-3.5 w-3.5 shrink-0" />
                           <span>
-                            {formatSlotLabel(a.time)} · 30 min
+                            {formatSlotLabel(a.time)}
                           </span>
                         </span>
                         <span className="inline-flex min-w-0 items-center gap-1.5">
