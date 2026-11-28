@@ -5,7 +5,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ensureAuthReady, getSession, loadDoctors, type Doctor } from "@/lib/clinic-storage";
 import { isReceptionStaff } from "@/lib/reception-api";
-import { getSpecialty } from "@/lib/specialties";
+import { getSpecialty, SPECIALTY_DESCRIPTIONS } from "@/lib/specialties";
 
 export const Route = createFileRoute("/doctors/$specialty")({
   head: () => ({
@@ -77,7 +77,9 @@ function SpecialtyDoctorsPage() {
           </div>
           <div>
             <h1 className="font-display text-4xl">{specialty.name}</h1>
-            <p className="mt-1 text-muted-foreground">Choose your doctor.</p>
+            <p className="mt-1 text-muted-foreground">
+              {SPECIALTY_DESCRIPTIONS[specialty.name] ?? "Choose your doctor."}
+            </p>
           </div>
         </div>
 
@@ -109,7 +111,6 @@ function SpecialtyDoctorsPage() {
                 <div className="min-w-0 flex-1">
                   <h2 className="font-display text-lg leading-tight">{doctor.name}</h2>
                   <p className="text-sm font-medium text-primary">{doctor.specialty}</p>
-                  {doctor.bio && <p className="mt-1 text-sm text-muted-foreground">{doctor.bio}</p>}
                 </div>
                 <ChevronRight className="mt-1 h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
               </Link>

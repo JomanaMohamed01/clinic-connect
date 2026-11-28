@@ -67,6 +67,29 @@ export const SPECIALTIES: Specialty[] = [
 
 export const SPECIALTY_GROUPS = [...new Set(SPECIALTIES.map((item) => item.group))];
 
+export const SPECIALTY_DESCRIPTIONS: Record<string, string> = {
+  "Family Medicine": "Family care and everyday health checkups.",
+  "Internal Medicine": "Care for adult illnesses, from everyday concerns to complex conditions.",
+  Cardiology: "Heart health screenings and follow-ups.",
+  Pulmonology: "Breathing, lung health, and respiratory care.",
+  Endocrinology: "Hormone health, including diabetes and thyroid care.",
+  Neurology: "Care for the brain, nerves, and nervous system.",
+  Psychiatry: "Support for mental health and emotional well-being.",
+  Orthopedics: "Bones, joints, and movement care.",
+  Rheumatology: "Care for joint pain, arthritis, and autoimmune conditions.",
+  "General Surgery": "Surgical care for a wide range of conditions.",
+  Gastroenterology: "Digestive health, from the stomach to the intestines.",
+  Nephrology: "Kidney health and related care.",
+  Urology: "Urinary tract and bladder care.",
+  "Obstetrics & Gynecology": "Women's health, pregnancy, and reproductive care.",
+  Pediatrics: "Gentle care for infants, kids, and teens.",
+  Ophthalmology: "Eye exams, vision, and eye health.",
+  ENT: "Ear, nose, and throat care.",
+  Dermatology: "Skin, hair, and cosmetic consultations.",
+  Dentistry: "Teeth, gums, and oral health.",
+  Oncology: "Cancer screening, treatment, and follow-up care.",
+};
+
 export function getSpecialty(slug: string): Specialty | undefined {
   return SPECIALTIES.find((item) => item.slug === slug);
 }
