@@ -140,12 +140,12 @@ export function AppHeader() {
           >
             Past appointments
           </Link>
-          <button type="button" className={itemClass} onClick={() => setConfirmSignOut(true)}>
+          <button type="button" className={cn(itemClass, "cursor-pointer")} onClick={() => setConfirmSignOut(true)}>
             Sign out
           </button>
           <button
             type="button"
-            className={cn(itemClass, "text-destructive hover:bg-destructive/10 hover:text-destructive")}
+            className={cn(itemClass, "cursor-pointer text-destructive hover:bg-destructive/10 hover:text-destructive")}
             onClick={() => setConfirmDelete(true)}
           >
             Delete account
@@ -225,7 +225,7 @@ export function AppHeader() {
               </button>
               <button
                 type="button"
-                className="w-full border-b border-[rgba(255,248,244,0.22)] py-5 text-left font-sans text-[22px] font-semibold text-[#FFF8F4]"
+                className="w-full cursor-pointer border-b border-[rgba(255,248,244,0.22)] py-5 text-left font-sans text-[22px] font-semibold text-[#FFF8F4]"
                 onClick={() => {
                   setMenuOpen(false);
                   setConfirmSignOut(true);
@@ -235,7 +235,7 @@ export function AppHeader() {
               </button>
               <button
                 type="button"
-                className="w-full py-5 text-left font-sans text-[22px] font-semibold text-[#F3B2A8]"
+                className="w-full cursor-pointer py-5 text-left font-sans text-[22px] font-semibold text-[#F3B2A8]"
                 onClick={() => {
                   setMenuOpen(false);
                   setConfirmDelete(true);
