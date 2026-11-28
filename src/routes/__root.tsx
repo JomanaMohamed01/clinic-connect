@@ -8,12 +8,13 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Loader2 } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { ensureAuthReady } from "@/lib/clinic-storage";
+import { endSigningOut, signingOutActive, subscribeSigningOut } from "@/lib/signing-out";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -138,13 +139,39 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <SigningOutOverlay />
       <PageLoadingOverlay />
       <Toaster position="top-center" richColors />
     </QueryClientProvider>
   );
 }
 
+function SigningOutOverlay() {
+  const signingOut = useSyncExternalStore(subscribeSigningOut, signingOutActive, () => false);
+  const status = useRouterState({ select: (state) => state.status });
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  useEffect(() => {
+    if (signingOut && pathname === "/auth" && status === "idle") endSigningOut();
+  }, [signingOut, pathname, status]);
+
+  if (!signingOut || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-warm-gradient"
+      role="status"
+      aria-live="polite"
+    >
+      <Loader2 className="h-10 w-10 animate-spin text-primary" aria-hidden="true" />
+      <p className="text-base text-foreground">Signing out...</p>
+    </div>,
+    document.body,
+  );
+}
+
 function PageLoadingOverlay() {
+  const signingOut = useSyncExternalStore(subscribeSigningOut, signingOutActive, () => false);
   const navigating = useRouterState({
     select: (state) =>
       state.status === "pending" &&
@@ -152,7 +179,7 @@ function PageLoadingOverlay() {
       state.resolvedLocation.pathname !== state.location.pathname,
   });
 
-  if (!navigating || typeof document === "undefined") return null;
+  if (signingOut || !navigating || typeof document === "undefined") return null;
 
   return createPortal(
     <div

@@ -14,6 +14,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { deleteAccount, getSession, signOut } from "@/lib/clinic-storage";
+import { beginSigningOut, endSigningOut } from "@/lib/signing-out";
 import { cn } from "@/lib/utils";
 
 export function AppHeader() {
@@ -30,14 +31,15 @@ export function AppHeader() {
 
   const confirmSignOutNow = async () => {
     setSigningOut(true);
+    beginSigningOut();
     try {
       await signOut();
       setConfirmSignOut(false);
       navigate({ to: "/auth" });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not sign out.");
-    } finally {
       setSigningOut(false);
+      endSigningOut();
+      toast.error(err instanceof Error ? err.message : "Could not sign out.");
     }
   };
 
@@ -254,10 +256,7 @@ export function AppHeader() {
             <AlertDialogTitle>Do you want to sign out?</AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel
-              className="h-12 w-40 rounded-full text-base hover:bg-background hover:text-foreground"
-              disabled={signingOut}
-            >
+            <AlertDialogCancel className="h-12 w-40 rounded-full text-base hover:bg-background hover:text-foreground">
               No
             </AlertDialogCancel>
             <AlertDialogAction
@@ -265,10 +264,9 @@ export function AppHeader() {
                 event.preventDefault();
                 void confirmSignOutNow();
               }}
-              disabled={signingOut}
               className="h-12 w-40 rounded-full bg-peach-gradient text-base text-primary-foreground shadow-soft hover:opacity-95"
             >
-              {signingOut ? "Signing out…" : "Yes"}
+              Yes
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
