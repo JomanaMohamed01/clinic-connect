@@ -270,7 +270,10 @@ function AuthPage() {
             >
               {mode === "signup" && (
                 <div className="space-y-1.5">
-                  <Label htmlFor="name">Full name</Label>
+                  <Label htmlFor="name">
+                    Full name
+                    <span className="text-destructive" aria-hidden="true"> *</span>
+                  </Label>
                   <Input
                     id="name"
                     name="bloom-name"
@@ -292,7 +295,12 @@ function AuthPage() {
               )}
 
               <div className="space-y-1.5">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">
+                  Email
+                  {mode === "signup" && (
+                    <span className="text-destructive" aria-hidden="true"> *</span>
+                  )}
+                </Label>
                 <Input
                   id="email"
                   name="bloom-email"
@@ -318,7 +326,12 @@ function AuthPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password">
+                  Password
+                  {mode === "signup" && (
+                    <span className="text-destructive" aria-hidden="true"> *</span>
+                  )}
+                </Label>
                 <div
                   className={cn(
                     "relative overflow-hidden rounded-xl border border-input bg-transparent shadow-sm focus-within:border-peach focus-within:ring-1 focus-within:ring-peach",
