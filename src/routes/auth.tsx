@@ -264,7 +264,7 @@ function AuthPage() {
             <form
               key={mode}
               onSubmit={handleSubmit}
-              className="mt-6 space-y-4"
+              className="auth-fields mt-6 space-y-4"
               autoComplete="off"
               noValidate
             >
