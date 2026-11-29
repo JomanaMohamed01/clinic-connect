@@ -232,9 +232,9 @@ function AuthPage() {
     "border-destructive focus-visible:border-destructive focus-visible:ring-destructive";
 
   return (
-    <div className="bg-warm-gradient relative flex min-h-screen flex-col overflow-hidden">
-      <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-secondary/40 blur-3xl" />
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[linear-gradient(180deg,#F8EFE6_0%,#F6E4D8_48%,#E7F0E8_100%)]">
+      <div className="pointer-events-none absolute -top-20 -right-[70px] size-[220px] rounded-full bg-[rgba(224,139,120,0.28)]" />
+      <div className="pointer-events-none absolute -bottom-[90px] -left-20 size-[240px] rounded-full bg-[rgba(143,203,170,0.35)]" />
 
       <div
         key={mode}
