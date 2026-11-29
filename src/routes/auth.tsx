@@ -321,7 +321,7 @@ function AuthPage() {
                 <Label htmlFor="password">Password</Label>
                 <div
                   className={cn(
-                    "relative rounded-xl border border-input bg-transparent shadow-sm focus-within:ring-1 focus-within:ring-ring",
+                    "relative overflow-hidden rounded-xl border border-input bg-transparent shadow-sm focus-within:ring-1 focus-within:ring-ring",
                     mode === "signup" && "mb-3",
                     fieldErrors.password && "border-destructive focus-within:ring-destructive",
                   )}
